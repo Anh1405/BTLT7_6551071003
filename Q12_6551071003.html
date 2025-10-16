@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">  
+    <title>D CODE SHOW</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+     
+        .passport-input-box, .creditcard-input-box, .apply-box {
+            display: none;
+        }
+
+        .checkbox-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h4>Checkbox Div Hide Show</h4>
+
+    <div class="checkbox-card" id="passport-card">
+        <label for="">Do You have Passport</label>
+        <div class="checkbox">
+            <label>
+                <input type="checkbox" id="check-passport">Yes
+            </label>
+        </div>
+        <div class="passport-input-box"> 
+            <input type="text" placeholder="Enter Passport Number" 
+            class="form-control">
+        </div>
+        <div class="apply-box">
+            <a href="">Apply For Passport</a>
+        </div>
+    </div>
+    <br>
+
+    <div class="checkbox-card" id="creditcard-card">
+        <label for="">Do You have Credit Card</label>
+        <div class="checkbox">
+            <label>
+                <input type="checkbox" id="check-creditcard">Yes
+            </label>
+        </div>
+        <div class="creditcard-input-box">
+            <input type="text" placeholder="Enter Credit Card Number" 
+            class="form-control">
+        </div>
+        <div class="apply-box">
+            <a href="">Apply For Credit Card</a>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            
+            $('#check-passport').on('change', function() {
+               
+                const $parentCard = $(this).closest('.checkbox-card');
+
+                if ($(this).is(':checked')) {
+                    
+                    $parentCard.find('.passport-input-box').slideDown(300);
+                    $parentCard.find('.apply-box').slideUp(300); 
+                } else {
+               
+                    $parentCard.find('.passport-input-box').slideUp(300);
+                    $parentCard.find('.apply-box').slideDown(300); 
+                }
+            }).trigger('change'); 
+
+            $('#check-creditcard').on('change', function() {
+                const $parentCard = $(this).closest('.checkbox-card');
+                
+                if ($(this).is(':checked')) {
+            
+                    $parentCard.find('.creditcard-input-box').slideDown(300);
+                    $parentCard.find('.apply-box').slideUp(300); 
+                } else {
+             
+                    $parentCard.find('.creditcard-input-box').slideUp(300);
+                    $parentCard.find('.apply-box').slideDown(300);
+                }
+            }).trigger('change'); 
+        });
+    </script>
+</body>
+</html>

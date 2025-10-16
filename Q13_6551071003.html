@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Home</title>
+<meta charset="UTF-8">
+
+<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css"/>
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+   
+    .password-show-card {
+        position: relative;
+        width: 300px; 
+        margin: 50px auto;
+    }
+    .input-control {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        padding-right: 40px; /* Tạo khoảng trống cho icon */
+    }
+    .password-show {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+    <div class="password-show-card">
+        <input type="password" class="input-control" id="password-field" placeholder="Enter Password">
+        <i class="fa fa-eye-slash password-show" id="toggle-password"></i>
+    </div>
+
+    <script>
+    $(document).ready(function() {
+        
+        const $passwordField = $('#password-field');
+        const $toggleIcon = $('#toggle-password');
+
+        $toggleIcon.on('click', function() {
+     
+            const currentType = $passwordField.attr('type');
+
+            if (currentType === 'password') {
+                $passwordField.attr('type', 'text');
+                
+                $toggleIcon.removeClass('fa-eye-slash').addClass('fa-eye');
+            } else {
+              
+                $passwordField.attr('type', 'password');
+          
+                $toggleIcon.removeClass('fa-eye').addClass('fa-eye-slash');
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>

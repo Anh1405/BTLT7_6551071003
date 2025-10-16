@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Home</title>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+            transition: background-color 0.5s, color 0.5s;
+        }
+
+   
+        body.dark-mode {
+            background-color: #222;
+            color: #f4f4f4;
+        }
+
+      
+        .dark-mode h1, .dark-mode h2 {
+            color: #fff;
+        }
+        .dark-mode .image-effect {
+      
+            border-color: #555;
+        }
+
+
+      
+        .switch-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 50px;
+        }
+
+        .onoffswitch {
+            position: relative; 
+            width: 90px;
+            -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none;
+        }
+        .onoffswitch-checkbox {
+            display: none;
+        }
+        .onoffswitch-label {
+            display: block; overflow: hidden; cursor: pointer;
+            border: 2px solid #999999; border-radius: 20px;
+        }
+        .onoffswitch-inner {
+            display: block; width: 200%; margin-left: -100%;
+            transition: margin 0.3s ease-in 0s;
+        }
+        .onoffswitch-inner:before, .onoffswitch-inner:after {
+            float: left; width: 50%; height: 30px; padding: 0; line-height: 30px;
+            font-size: 14px; color: white; font-family: Trebuchet, Arial, sans-serif; font-weight: bold;
+            box-sizing: border-box;
+        }
+        .onoffswitch-inner:before {
+            content: "ON";
+            padding-left: 10px;
+            background-color: #34A7C1; color: #FFFFFF;
+        }
+        .onoffswitch-inner:after {
+            content: "OFF";
+            padding-right: 10px;
+            background-color: #EEEEEE; color: #999999;
+            text-align: right;
+        }
+        .onoffswitch-switch {
+            display: block; width: 18px; margin: 6px;
+            background: #FFFFFF;
+            position: absolute; top: 0; bottom: 0;
+            right: 56px;
+            border: 2px solid #999999; border-radius: 20px;
+            transition: all 0.3s ease-in 0s; 
+        }
+        .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-inner {
+            margin-left: 0;
+        }
+        .onoffswitch-checkbox:checked + .onoffswitch-label .onoffswitch-switch {
+            right: 0px; 
+        }
+    </style>
+</head>
+
+<body>
+    <div class="image-effect" id="image-effect-2">
+        <img src="images/off.png" class="fadeEffect" id="image-off">
+        <img src="images/on.png" id="image-on">
+    </div>
+
+    <div class="switch-btn">
+        <div class="onoffswitch">
+            <input type="checkbox" name="onoffswitch" class="onoffswitch-checkbox toggle-switch-2" id="theme-switch" tabindex="0" checked>
+            <label class="onoffswitch-label" for="theme-switch">
+            <span class="onoffswitch-inner"></span>
+            <span class="onoffswitch-switch"></span>
+            </label>
+        </div>
+    </div>
+
+    <script>
+    $(document).ready(function() {
+ 
+        const $themeSwitch = $('#theme-switch');
+        const $body = $('body');
+        
+        function toggleTheme() {
+            if ($themeSwitch.is(':checked')) {
+            
+                $body.removeClass('dark-mode'); 
+                console.log("Chuyển sang Theme SÁNG (Light Mode)");
+            } else {
+          
+                $body.addClass('dark-mode');
+                console.log("Chuyển sang Theme TỐI (Dark Mode)");
+            }
+        }
+
+        $themeSwitch.on('change', toggleTheme);
+
+        toggleTheme(); 
+    });
+    </script>
+</body>
+</html>

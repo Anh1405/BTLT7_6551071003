@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validation Exercise (Bỏ Validation)</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 450px;
+        }
+        h2 {
+            text-align: center;
+            color: darkgreen;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="email"], select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .error-message {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none; 
+        }
+        .radio-group label {
+            font-weight: normal;
+            margin-right: 15px;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .button-group input {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+        #finish-btn {
+            background-color: darkgreen;
+            color: white;
+        }
+        #clear-btn {
+            background-color: #ccc;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <form id="personal-info-form">
+        <h2>Personal Information</h2>
+
+        <div class="form-group">
+            <label for="name">Enter name*:</label>
+            <input type="text" id="name" name="name">
+            <div id="name-error" class="error-message">Tên không được để trống.</div>
+        </div>
+
+        <div class="form-group">
+            <label>Sex*:</label>
+            <div id="sex-group" class="radio-group">
+                <label><input type="radio" name="sex" value="Male"> Male</label>
+                <label><input type="radio" name="sex" value="Female"> Female</label>
+            </div>
+            <div id="sex-error" class="error-message">Vui lòng chọn giới tính.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Enter email address*:</label>
+            <input type="email" id="email" name="email">
+            <div id="email-error" class="error-message">Email không hợp lệ.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="birthday">Enter birthday (MM/DD/YYYY)*:</label>
+            <input type="text" id="birthday" name="birthday" placeholder="MM/DD/YYYY hoặc MM-DD-YYYY">
+            <div id="birthday-error" class="error-message">Ngày sinh không hợp lệ.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="street">Enter street address (line 1)*:</label>
+            <input type="text" id="street" name="street">
+            <div id="street-error" class="error-message">Địa chỉ không được để trống.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="city">Enter city*:</label>
+            <input type="text" id="city" name="city">
+            <div id="city-error" class="error-message">Thành phố không được để trống.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="region">Select a region*:</label>
+            <select id="region" name="region">
+                <option value="">-- Chọn Khu vực --</option>
+                <option value="Region A">Region A</option>
+                <option value="Region B">Region B</option>
+                <option value="Region C">Region C</option>
+            </select>
+            <div id="region-error" class="error-message">Vui lòng chọn khu vực.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="zipcode">Enter 5-digit ZIP code*:</label>
+            <input type="text" id="zipcode" name="zipcode" maxlength="5">
+            <div id="zipcode-error" class="error-message">Zip code phải có đúng 5 chữ số.</div>
+        </div>
+
+        <div class="button-group">
+            <input type="button" value="Finished" id="finish-btn">
+            <input type="button" value="Clear" id="clear-btn">
+        </div>
+    </form>
+</div>
+
+<script>
+$(document).ready(function() {
+    
+    
+    $("#clear-btn").click(function() {
+    
+        $("#personal-info-form")[0].reset();
+   
+        $(".error-message").hide();
+        console.log("Form đã được xóa.");
+    });
+
+    $("#finish-btn").click(function() {
+        
+        $(".error-message").hide();
+        
+        alert("Đăng ký thành công! Dữ liệu đã được chấp nhận mà KHÔNG cần kiểm tra.");
+        
+        console.log("Dữ liệu được chấp nhận và có thể gửi đi.");
+    });
+
+});
+</script>
+
+</body>
+</html>

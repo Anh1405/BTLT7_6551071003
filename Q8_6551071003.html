@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Máy tính jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        input[type="button"] {
+            width: 40px;
+            height: 30px;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+    <input type="number" id="num1" value="">
+    <input type="hidden" id="operator" value="+"> 
+    
+    <input type="button" value="+" class="op"> 
+    <input type="button" value="-" class="op"> 
+    <input type="button" value="x" class="op"> 
+    <input type="button" value="/" class="op"> 
+    <input type="button" value="^" class="op"> 
+    
+    <input type="number" id="num2" value="">
+    
+    <input type="button" value="=" class="calculate"> 
+    
+    <input type="text" id="result" readonly>
+    
+    <script>
+       $(document).ready(function() {
+    $(".op").click(function() {
+
+        var selectedOp = $(this).val();
+        
+        $("#operator").val(selectedOp);
+        
+        console.log("Toán tử đã chọn: " + selectedOp);
+    });
+
+    $(".calculate").click(function() {
+  
+        var n1 = parseFloat($("#num1").val());
+        var n2 = parseFloat($("#num2").val());
+        
+        var op = $("#operator").val();
+        
+        var res;
+
+        if (isNaN(n1) || isNaN(n2)) {
+            $("#result").val("Thiếu số");
+            return; 
+        }
+
+        switch(op) {
+            case '+':
+                res = n1 + n2;
+                break;
+            case '-':
+                res = n1 - n2;
+                break;
+            case '×':
+                res = n1 * n2;
+                break;
+            case '/':
+        
+                if (n2 === 0) {
+                    res = "Không xác định";
+                } else {
+                    res = n1 / n2;
+                }
+                break;
+            case '^':
+                res = Math.pow(n1, n2);
+                break;
+            default:
+                res = "Chọn toán tử";
+        }
+        $("#result").val(res);
+    });
+});
+    </script>
+</body>
+</html>

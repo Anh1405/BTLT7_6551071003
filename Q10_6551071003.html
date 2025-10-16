@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Máy Tính Cơ Bản</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+        }
+        .calculator {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #333;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            width: 300px;
+        }
+        #display {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 10px;
+            padding: 5px;
+            font-size: 1.5em;
+            text-align: right;
+            border: 1px solid #666;
+            border-radius: 3px;
+            box-sizing: border-box;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+        .btn {
+            padding: 15px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            background-color: #e0e0e0;
+            transition: background-color 0.1s;
+        }
+        .btn:hover {
+            background-color: #ccc;
+        }
+        .operator {
+            background-color: #ff9500;
+            color: white;
+        }
+        .operator:hover {
+            background-color: #cc7a00;
+        }
+        .clear {
+            background-color: #d9534f;
+            color: white;
+        }
+        .clear:hover {
+            background-color: #c9302c;
+        }
+        .equal {
+            background-color: #5cb85c;
+            color: white;
+        }
+        .equal:hover {
+            background-color: #4cae4c;
+        }
+        .zero {
+             /* Dành cho nút 0 */
+             grid-column: span 2; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" readonly>
+    <div class="buttons">
+        <button class="btn digit">1</button>
+        <button class="btn digit">2</button>
+        <button class="btn digit">3</button>
+        <button class="btn operator">+</button>
+        
+        <button class="btn digit">4</button>
+        <button class="btn digit">5</button>
+        <button class="btn digit">6</button>
+        <button class="btn operator">-</button>
+        
+        <button class="btn digit">7</button>
+        <button class="btn digit">8</button>
+        <button class="btn digit">9</button>
+        <button class="btn operator">*</button>
+        
+        <button class="btn clear">C</button>
+        <button class="btn digit">0</button>
+        <button class="btn equal">=</button>
+        <button class="btn operator">/</button>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+    const $display = $('#display');
+  
+    $('.digit, .operator').on('click', function() {
+        const value = $(this).text();
+      
+        if ($display.val().length < 20) {
+            $display.val($display.val() + value);
+        }
+    });
+
+    $('.clear').on('click', function() {
+        $display.val('');
+    });
+    
+    $(document).on('keypress', function(e) {
+
+        const key = e.key;
+        
+        if (/[0-9]/.test(key) || /[\+\-\*\/]/.test(key)) {
+            if ($display.val().length < 20) {
+                $display.val($display.val() + key);
+            }
+        }
+    
+        if (key === 'Enter') {
+            e.preventDefault(); 
+            performCalculation();
+        }
+    });
+    
+    $('.equal').on('click', function() {
+        performCalculation();
+    });
+
+  
+    function performCalculation() {
+        const expression = $display.val().trim();
+        if (expression === '') {
+            return;
+        }
+
+        const regex = /^(-?\d+(\.\d+)?)[\+\-\*\/](\d+(\.\d+)?)$/; 
+        const match = expression.match(regex);
+
+        if (!match) {
+        
+            $display.val('Biểu thức không hợp lệ!');
+  
+            setTimeout(() => {
+                $display.val('');
+            }, 1500);
+            return;
+        }
+
+      
+
+        const num1 = parseFloat(match[1]);
+        const num2 = parseFloat(match[3]);
+        
+        const operatorMatch = expression.match(/[\+\-\*\/]/);
+        const operator = operatorMatch ? operatorMatch[0] : null;
+
+        let result;
+        let validOperation = true;
+
+        switch (operator) {
+            case '+':
+                result = num1 + num2;
+                break;
+            case '-':
+                result = num1 - num2;
+                break;
+            case '*':
+                result = num1 * num2;
+                break;
+            case '/':
+                if (num2 === 0) {
+                    result = "Chia cho 0 (Error)";
+                    validOperation = false;
+                } else {
+                    result = num1 / num2;
+                }
+                break;
+            default:
+                result = "Lỗi toán tử";
+                validOperation = false;
+                break;
+        }
+
+        if (validOperation) {
+            $display.val(result.toFixed(4).replace(/\.0+$/,'')); 
+        } else {
+            $display.val(result);
+        }
+    }
+});
+</script>
+</script>
+
+</body>
+</html>

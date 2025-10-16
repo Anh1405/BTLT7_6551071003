@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tab Switching with jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+    
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0fff0; 
+    padding: 20px;
+}
+.tab-container {
+    width: 600px;
+    margin: 20px auto;
+    border: 1px solid #ccc;
+}
+
+.tab-buttons {
+    display: flex;
+}
+.tab-link {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    transition: background-color 0.3s;
+    flex-grow: 1; 
+    text-align: center;
+}
+.tab-buttons button:nth-child(1) {
+    background-color: #8ac007; 
+}
+.tab-buttons button:nth-child(2) {
+    background-color: #3498db; 
+}
+.tab-buttons button:nth-child(3) {
+    background-color: #8ac007; 
+}
+
+
+.tab-link.active {
+    background-color: #6a9c00 !important; 
+}
+
+.tab-content-area {
+    border: 1px solid #ccc;
+    border-top: none; 
+    padding: 15px;
+    min-height: 100px;
+    background-color: white;
+}
+
+.tab-content {
+   
+    display: none; 
+  
+}
+
+.tab-content.active {
+   
+    display: block; 
+}
+    </style>
+</head>
+<body>
+
+<div class="tab-container">
+    <div class="tab-buttons">
+        <button class="tab-link active" data-tab="tab-content-1">THÔNG TIN CHÍNH</button>
+        <button class="tab-link" data-tab="tab-content-2">HÌNH ẢNH</button>
+        <button class="tab-link" data-tab="tab-content-3">SEO</button>
+    </div>
+
+    <div class="tab-content-area">
+        <div id="tab-content-1" class="tab-content active">
+            Tab thông tin chính
+        </div>
+        <div id="tab-content-2" class="tab-content">
+            Nội dung hình ảnh
+        </div>
+        <div id="tab-content-3" class="tab-content">
+            Nội dung SEO
+        </div>
+    </div>
+</div>
+
+<script>
+  
+$(document).ready(function() {
+
+  
+    $('.tab-content').hide();
+    $('#tab-content-1').show(); 
+
+    
+    $('.tab-link').on('click', function() {
+        
+        $('.tab-link').removeClass('active');
+        
+        $(this).addClass('active');
+
+        
+        const targetTabId = $(this).data('tab'); 
+
+        $('.tab-content').removeClass('active').slideUp(300); 
+        
+      
+        $('#' + targetTabId).addClass('active').slideDown(300); 
+    });
+
+});
+</script>
+
+</body>
+</html>
